@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using Modify;
 
 public class button_Create_Object : MonoBehaviour
 {
@@ -11,11 +12,11 @@ public class button_Create_Object : MonoBehaviour
     [Header("Функция вызываемая для созданого объекта")]
     public UnityEvent<GameObject> After_Instantiate = null;
 
-    public void CreateObjectButtonFunction()
+    public void Button_Function()
     {
-        if (Create_This_Object != null)
+        if (MO.CON(Create_This_Object,"(button_Create_Object): Нету объекта который нужно создать!",MO.LogType.Warning))
         {
-            if (Create_Object_There != null)
+            if (MO.CON(Create_Object_There,"(button_Create_Object): Неясно куда нужно создать объект!",MO.LogType.Warning))
             {
                 GameObject GO = GameObject.Instantiate(Create_This_Object, Create_Object_There);
                 GO.name = Create_This_Object.name;
@@ -24,14 +25,6 @@ public class button_Create_Object : MonoBehaviour
                     After_Instantiate.Invoke(GO);
                 }
             }
-            else
-            {
-                Debug.LogWarning("(button_Create_Object): Неясно куда нужно создать объект!");
-            }
-        }
-        else
-        {
-            Debug.LogWarning("(button_Create_Object): Нету объекта который нужно создать!");
         }
     }
 }

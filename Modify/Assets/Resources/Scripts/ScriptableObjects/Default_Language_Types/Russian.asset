@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 642805ddb335a0a42ae405b3d8bfd192, type: 3}
   m_Name: Russian
   m_EditorClassIdentifier: 
-  name_eng: Russian
-  name: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
-  abbreviated: Rus
-  flag: {fileID: 0}
+  Name_eng: Russian
+  Name: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439"
+  Abbreviated: Rus
+  Flag: {fileID: 2800000, guid: 5bb5cfdf4c8f42248bd674f99d26d66f, type: 3}

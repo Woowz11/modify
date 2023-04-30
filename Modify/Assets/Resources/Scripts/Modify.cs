@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace Modify
 {
@@ -8,7 +9,70 @@ namespace Modify
     {
         public static T[] ConvertObjArrayToType<T>(object[] AR)/*Конвертирует object[] в T[]*/
         {
-            return (T[])AR.Select(x => (T)Convert.ChangeType(x,typeof(T))).ToArray();
+            return (T[])AR.Select(x => (T)Convert.ChangeType(x, typeof(T))).ToArray();
+        }
+
+        public static string UpperFirstChar(this string input)/*Делает первым символ в строке большим*/
+        {
+            if (!string.IsNullOrEmpty(input))
+            {
+                return char.ToUpper(input[0]) + input.Substring(1);
+            }
+            else
+            {
+                Debug.LogWarning("(Modify [UpperFirstChar]): Нету string для данной функции! Невозможно следущее выполнение.");
+                return string.Empty;
+            }
+        }
+
+        public static string GetStringFromLanguage(this Dictionary<Language_Type, string> list, string key, string IfNotExist = "")/*Получить языковую переменную с помощью языкового ключа*/
+        {
+            if (string.IsNullOrEmpty(key)) { Debug.LogWarning("(Modify [GetStringFromLanguage]): Не задан ключ!"); return string.Empty; }
+            key = key.UpperFirstChar();
+            foreach (Language_Type l in list.Keys)
+            {
+                if (l.Abbreviated == key)
+                {
+                    string result = string.Empty;
+                    if (list.TryGetValue(l, out result))
+                    {
+                        return result;
+                    }
+                    else
+                    {
+                        Debug.LogError("(Modify [GetStringFromLanguage]): Не может найти нужный string в листе!");
+                        return "ERROR, CAN'T FIND STRING";
+                    }
+                }
+            }
+
+            if (CON(GetLanguage(key), "(Modify [GetStringFromLanguage]): Не найден такой язык (" + key + ")!"))
+            {
+                Language_Type LT = GetLanguage(key);
+                list.Add(LT, IfNotExist);
+                Debug.Log("(Modify [GetStringFromLanguage]): Нету переменной для языка (" + key + "), по этому добавлена переменная.");
+                return IfNotExist;
+            }
+
+            return string.Empty;
+
+        }
+
+        public static Language_Type GetLanguage(string short_name)/*Находит язык из списка*/
+        {
+            short_name = short_name.UpperFirstChar();
+            if (Global.component == null) { Debug.LogAssertion("(Modify [GetLanguage]): Отсутствует компонент (Global)!"); return null; }
+            Language_Type[] list = Global.component.All_Language;
+            if (list.Length == 0) { Debug.LogError("(Modify [GetLanguage]): Список языков пуст!"); return null; }
+            foreach (Language_Type l in list)
+            {
+                if (l.Abbreviated == short_name)
+                {
+                    return l;
+                }
+            }
+            Debug.LogError("(Modify [GetLanguage]): Языка (" + short_name + ") не сущесвтует! <b>(Либо функция вызвана до создания языков!)</b>");
+            return null;
         }
 
         public enum LogType { Log, Warning, Error, FatalError };
@@ -36,7 +100,7 @@ namespace Modify
 
         public static bool CON(object obj = null, string Message = "", MO.LogType LT = MO.LogType.Error)/*Укороченная и инвертированная версия Check_Object_is_Null*/
         {
-            return !Check_Object_is_Null(obj,Message,LT);
+            return !Check_Object_is_Null(obj, Message, LT);
         }
 
         public static bool Check_Object_is_Null(object obj = null, string Message = "", MO.LogType LT = MO.LogType.Error)/*Проверяет существует ли объект если нет то выдаёт ошибку*/

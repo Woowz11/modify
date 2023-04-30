@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 642805ddb335a0a42ae405b3d8bfd192, type: 3}
   m_Name: English
   m_EditorClassIdentifier: 
-  name_eng: English
-  name: English
-  abbreviated: Eng
-  flag: {fileID: 0}
+  Name_eng: English
+  Name: English
+  Abbreviated: Eng
+  Flag: {fileID: 2800000, guid: d204e2954efd49a49a315f4ac0dbf2e9, type: 3}

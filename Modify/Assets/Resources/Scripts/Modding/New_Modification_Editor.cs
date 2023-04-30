@@ -5,8 +5,8 @@ using System.Collections.Generic;
 
 public class Create_New_Object_VALUES
 {
-    public Dictionary<Language_Type, string> Object_Name;
-    public Dictionary<Language_Type, string> Object_Description;
+    public Dictionary<Language_Type, string> Object_Name = new Dictionary<Language_Type, string>();
+    public Dictionary<Language_Type, string> Object_Description = new Dictionary<Language_Type, string>();
 }
 
 public class New_Modification_Editor : MonoBehaviour
@@ -50,10 +50,27 @@ public class New_Modification_Editor : MonoBehaviour
         SetActive_Create_New_Object(true);
     }
 
-    public void SetActive_Create_New_Object(bool active)/*Показывает менюшку при создании объекта*/
+    public void Edit_Object_Button()
+    {
+        if (MO.CON(SelectedObject_In_Group, "(New_Modification_Editor): Нету выбраного объекта!",MO.LogType.Warning))
+        {
+            Create_New_Object_UI.Load_CNOV_from_Object(SelectedObject_In_Group);
+            SetActive_Create_New_Object(true,true);
+        }
+    }
+
+    public void Close_Create_Menu()
+    {
+        SetActive_Create_New_Object(false);
+    }
+
+    public void SetActive_Create_New_Object(bool active, bool ChangeMode = false)/*Показывает менюшку при создании объекта*/
     {
         Background_black.SetActive(active);
         Create_New_Object_UI.gameObject.SetActive(active);
+
+        Create_New_Object_UI.gameObject.transform.Find("Create").gameObject.SetActive(!ChangeMode);
+        Create_New_Object_UI.gameObject.transform.Find("Save_Changes").gameObject.SetActive(ChangeMode);
     }
 
     private void Set_CNOV_To_Object(GameObject GO, Create_New_Object_VALUES CN)
@@ -81,7 +98,7 @@ public class New_Modification_Editor : MonoBehaviour
             }
         }
 
-        SetActive_Create_New_Object(false);
+        Close_Create_Menu();
     }
 
     public void SelectObject(GameObject Button)/*Упрощённая и публичная версия выбора объекта через кнопку*/
