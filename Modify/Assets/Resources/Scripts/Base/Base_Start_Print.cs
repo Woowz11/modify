@@ -6,7 +6,7 @@ public class Base_Start_Print : MonoBehaviour
     public string Message = string.Empty;
 
     [Header("Тип сообщения")]
-    public LogType Message_Log_Type = LogType.Log;
+    public MO.LogType Message_Log_Type = MO.LogType.Log;
 
     [Header("Запускается в Awake() или Start()?")]
     public bool Its_Awake = false;
