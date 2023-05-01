@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: French
   Name: "Fran\xE7ais"
   Abbreviated: Fren
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: 45dd6c99e54857146b509b089122bf04, type: 3}

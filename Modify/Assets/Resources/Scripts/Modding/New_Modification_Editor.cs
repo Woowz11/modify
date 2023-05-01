@@ -73,9 +73,14 @@ public class New_Modification_Editor : MonoBehaviour
         Create_New_Object_UI.gameObject.transform.Find("Save_Changes").gameObject.SetActive(ChangeMode);
     }
 
-    private void Set_CNOV_To_Object(GameObject GO, Create_New_Object_VALUES CN)
+    private void Set_CNOV_To_Object(GameObject GO, Create_New_Object_VALUES CN, bool ThisCreate = false)
     {
-
+        if (ThisCreate)
+        {
+           CN = Create_New_Object_UI.Create_New_CNOV();
+        }
+        Create_New_Object_UI.Save_Data(GO,CN);
+        Debug.Log(GO.GetComponent<Base_Value>().GetValue<Object_Data>(1).Date_Create);
     }
 
     public void Load_In_SelectedObject_Button_Event_Selecting(GameObject EventGO)/*Запись эвента для созданого нового объекта, к кнопке*/
@@ -91,10 +96,10 @@ public class New_Modification_Editor : MonoBehaviour
                 {
                     EGO.GetComponent<Button>().onClick.AddListener(delegate
                     {
-                        Set_CNOV_To_Object(EventGO,Create_New_Object_UI.CNOV);
                         SelectObject(EventGO);
                     });
                 }
+                Set_CNOV_To_Object(EventGO,Create_New_Object_UI.CNOV,true);
             }
         }
 

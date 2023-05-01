@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: Spanish
   Name: "Espa\xF1ol"
   Abbreviated: Span
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: 67be751ab2c97e84c8083a6d04c8cd89, type: 3}

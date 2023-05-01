@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: German
   Name: Deutsch
   Abbreviated: Ger
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: 86a10835239dd824ea96cbf30276d380, type: 3}

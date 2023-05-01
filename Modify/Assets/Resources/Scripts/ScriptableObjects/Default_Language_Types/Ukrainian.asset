@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: Ukrainian
   Name: "\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0438\u0439"
   Abbreviated: Ukr
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: 76684b04b05e15d49b37bfe8a7194064, type: 3}

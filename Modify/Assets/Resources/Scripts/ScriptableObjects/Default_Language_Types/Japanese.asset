@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: Japanese
   Name: "\u3084\u307E\u3068"
   Abbreviated: Jap
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: ec19310a2f058964a8a494773edf75fd, type: 3}

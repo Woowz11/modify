@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: Polish
   Name: Polska
   Abbreviated: Pol
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: d6cab30a209596e42a7224e86847431e, type: 3}

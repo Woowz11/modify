@@ -15,4 +15,4 @@ MonoBehaviour:
   Name_eng: Korean
   Name: "\uD55C\uAD6D\uC5B4"
   Abbreviated: Kor
-  Flag: {fileID: 0}
+  Flag: {fileID: 2800000, guid: 6b6565cde1c8aba4b9ff9c29801c5059, type: 3}

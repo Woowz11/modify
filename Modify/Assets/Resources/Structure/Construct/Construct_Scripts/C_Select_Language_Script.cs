@@ -6,6 +6,10 @@ using UnityEngine.Events;
 
 public class C_Select_Language_Script : MonoBehaviour
 {
+    [Header("Функция после выбора переменной")]
+    public UnityEvent<Language_Type> After_SelectLanguage = null;
+
+    [Space]
     [Header("Выбраный язык")]
     public Language_Type Selected_Language;
 
@@ -17,9 +21,6 @@ public class C_Select_Language_Script : MonoBehaviour
 
     [Header("Куда создавать языки")]
     public Transform Language_List;
-
-    [Header("Функция после выбора переменной")]
-    public UnityEvent<Language_Type> After_SelectLanguage = null;
 
     public void Start()
     {
@@ -60,7 +61,7 @@ public class C_Select_Language_Script : MonoBehaviour
                         LT_Blank.transform.Find("Button").GetComponent<Button>().onClick.AddListener(delegate
                         {
                             SelectLanguage(LT);
-                            Language_List.parent.parent.parent.gameObject.SetActive(false);
+                            Language_List.parent.parent.gameObject.SetActive(false);
                         });
                         LT_Blank.transform.Find("Flag").GetComponent<RawImage>().texture = LT.Flag;
                         LT_Blank.transform.Find("Text").GetComponent<TextMeshProUGUI>().text = LT.Name_eng;
