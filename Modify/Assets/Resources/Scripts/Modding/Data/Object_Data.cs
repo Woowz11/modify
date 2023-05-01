@@ -7,7 +7,7 @@ public class Object_Data
 
     public string Object = "";
     public ObjectType Type = ObjectType.Physic_Object;
-    public Dictionary<Language_Type,string> Name;
-    public Dictionary<Language_Type,string> Description;
+    public Dictionary<Language_Type,Language_Type_String> Name;
+    public Dictionary<Language_Type,Language_Type_String> Description;
     public string Date_Create = "", Date_Change = "";
 }

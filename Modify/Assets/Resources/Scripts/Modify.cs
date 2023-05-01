@@ -7,6 +7,12 @@ namespace Modify
 {
     public static class MO
     {
+
+        public static string RemoveTextMeshProTags(this string input)
+        {
+            return input;
+        }
+
         public static T[] ConvertObjArrayToType<T>(object[] AR)/*Конвертирует object[] в T[]*/
         {
             return (T[])AR.Select(x => (T)Convert.ChangeType(x, typeof(T))).ToArray();
@@ -25,7 +31,12 @@ namespace Modify
             }
         }
 
-        public static string GetStringFromLanguage(this Dictionary<Language_Type, string> list, string key, string IfNotExist = "")/*Получить языковую переменную с помощью языкового ключа*/
+        public static void AddString(this Dictionary<Language_Type, Language_Type_String> list, Language_Type key, string str, bool custom = false)/*Загрузить языковую переменную*/
+        {
+            list.Add(key, new Language_Type_String() { String = str, Custom = custom });
+        }
+
+        public static string GetStringFromLanguage(this Dictionary<Language_Type, Language_Type_String> list, string key, string IfNotExist = "")/*Получить языковую переменную с помощью языкового ключа*/
         {
             if (string.IsNullOrEmpty(key)) { Debug.LogWarning("(Modify [GetStringFromLanguage]): Не задан ключ!"); return string.Empty; }
             key = key.UpperFirstChar();
@@ -33,10 +44,10 @@ namespace Modify
             {
                 if (l.Abbreviated == key)
                 {
-                    string result = string.Empty;
-                    if (list.TryGetValue(l, out result))
+                    Language_Type_String LTS;
+                    if (list.TryGetValue(l, out LTS))
                     {
-                        return result;
+                        return LTS.String;
                     }
                     else
                     {
@@ -49,7 +60,7 @@ namespace Modify
             if (CON(GetLanguage(key), "(Modify [GetStringFromLanguage]): Не найден такой язык (" + key + ")!"))
             {
                 Language_Type LT = GetLanguage(key);
-                list.Add(LT, IfNotExist);
+                list.AddString(LT, IfNotExist);
                 Debug.Log("(Modify [GetStringFromLanguage]): Нету переменной для языка (" + key + "), по этому добавлена переменная.");
                 return IfNotExist;
             }

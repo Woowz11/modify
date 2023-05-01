@@ -9,3 +9,9 @@ public class Language_Type : ScriptableObject
     public string Abbreviated = "Tes"; /*Сокрщённое название языка*/
     public Texture2D Flag = null; /*Флаг страны*/
 }
+
+public class Language_Type_String
+{
+    public string String = "New String";
+    public bool Custom = false;
+}

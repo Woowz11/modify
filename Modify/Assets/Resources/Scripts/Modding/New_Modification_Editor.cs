@@ -5,8 +5,8 @@ using System.Collections.Generic;
 
 public class Create_New_Object_VALUES
 {
-    public Dictionary<Language_Type, string> Object_Name = new Dictionary<Language_Type, string>();
-    public Dictionary<Language_Type, string> Object_Description = new Dictionary<Language_Type, string>();
+    public Dictionary<Language_Type, Language_Type_String> Object_Name = new Dictionary<Language_Type, Language_Type_String>();
+    public Dictionary<Language_Type, Language_Type_String> Object_Description = new Dictionary<Language_Type, Language_Type_String>();
 }
 
 public class New_Modification_Editor : MonoBehaviour
@@ -80,7 +80,7 @@ public class New_Modification_Editor : MonoBehaviour
            CN = Create_New_Object_UI.Create_New_CNOV();
         }
         Create_New_Object_UI.Save_Data(GO,CN);
-        Debug.Log(GO.GetComponent<Base_Value>().GetValue<Object_Data>(1).Date_Create);
+        Debug.Log("Создан объект ["+GO.GetComponent<Base_Value>().GetValue<Object_Data>(1).Name[MO.GetLanguage("Eng")]+"] ("+GO.GetComponent<Base_Value>().GetValue<Object_Data>(1).Date_Create+")");
     }
 
     public void Load_In_SelectedObject_Button_Event_Selecting(GameObject EventGO)/*Запись эвента для созданого нового объекта, к кнопке*/

@@ -7,6 +7,12 @@ public class Create_New_Object_Additions : MonoBehaviour
     [HideInInspector]
     public Create_New_Object_VALUES CNOV = null;
 
+    [Header("Выбранный язык")]
+    public Language_Type Selected_Language;
+
+    [Header("Фрагмент текста показывающий будущий текст описания")]
+    public Convert_String_To_Description CSTD;
+
     public void Start()
     {
         Create_New_CNOV();
@@ -14,19 +20,47 @@ public class Create_New_Object_Additions : MonoBehaviour
 
     public void UpdateText(Language_Type LT)
     {
-        this.gameObject.transform.Find("Name").GetComponent<TMP_InputField>().text = MO.GetStringFromLanguage(CNOV.Object_Name,LT.Abbreviated,"New Object ("+LT.Name_eng+")");
-        this.gameObject.transform.Find("Description").GetComponent<TMP_InputField>().text = MO.GetStringFromLanguage(CNOV.Object_Description,LT.Abbreviated,"New Description ("+LT.Name_eng+")");
+        string n = MO.GetStringFromLanguage(CNOV.Object_Name, LT.Abbreviated, "New Object (" + LT.Name_eng + ")");
+        string d = MO.GetStringFromLanguage(CNOV.Object_Description, LT.Abbreviated, "New Description (" + LT.Name_eng + ")");
+        this.gameObject.transform.Find("Name").GetComponent<TMP_InputField>().text = n;
+        this.gameObject.transform.Find("Description").GetComponent<TMP_InputField>().text = d;
+        if (MO.CON(CSTD, "(Create_New_Object_Additions [UpdateText]): Нету компонента отвечающего за готовое описание!", MO.LogType.Warning))
+        {
+            CSTD.UpdateText(d);
+        }
+    }
+
+    public void ChangeText(bool ItsDescription)
+    {
+        TMP_InputField IF = this.gameObject.transform.Find((ItsDescription ? "Description" : "Name")).GetComponent<TMP_InputField>();
+        if (ItsDescription)
+        {
+            Language_Type_String LTS = CNOV.Object_Description[Selected_Language];
+            LTS.Custom = true;
+            LTS.String = IF.text;
+
+            if (MO.CON(CSTD, "(Create_New_Object_Additions [ChangeText]): Нету компонента отвечающего за готовое описание!", MO.LogType.Warning))
+            {
+                CSTD.UpdateText(IF.text);
+            }
+        }
+        else
+        {
+            Language_Type_String LTS = CNOV.Object_Name[Selected_Language];
+            LTS.Custom = true;
+            LTS.String = IF.text;
+        }
     }
 
     public Create_New_Object_VALUES Create_New_CNOV()
     {
         CNOV = new Create_New_Object_VALUES();
 
-        CNOV.Object_Name.Add(MO.GetLanguage("Eng"),"New Object");
-        CNOV.Object_Name.Add(MO.GetLanguage("Rus"),"Новый Объект");
+        CNOV.Object_Name.AddString(MO.GetLanguage("Eng"), "New Object");
+        CNOV.Object_Name.AddString(MO.GetLanguage("Rus"), "Новый Объект");
 
-        CNOV.Object_Description.Add(MO.GetLanguage("Eng"),"Description Object");
-        CNOV.Object_Description.Add(MO.GetLanguage("Rus"),"Описание Объекта");
+        CNOV.Object_Description.AddString(MO.GetLanguage("Eng"), "Description Object");
+        CNOV.Object_Description.AddString(MO.GetLanguage("Rus"), "Описание Объекта");
 
         return CNOV;
     }
@@ -34,19 +68,24 @@ public class Create_New_Object_Additions : MonoBehaviour
     public void Save_Data(GameObject obj, Create_New_Object_VALUES CN)
     {
         Object_Data OD = obj.GetComponent<Base_Value>().GetValue<Object_Data>(1);
-        string time = System.DateTime.Now.Hour+":"+System.DateTime.Now.Minute+":"+System.DateTime.Now.Second+" ["+System.DateTime.Now.Date.Day+"."+System.DateTime.Now.Date.Month+"."+System.DateTime.Now.Date.Year+"]";
+        string time = System.DateTime.Now.Hour + ":" + System.DateTime.Now.Minute + ":" + System.DateTime.Now.Second + " [" + System.DateTime.Now.Date.Day + "." + System.DateTime.Now.Date.Month + "." + System.DateTime.Now.Date.Year + "]";
         if (OD == null)
         {
-            OD = new Object_Data(){Date_Create = time};
+            OD = new Object_Data() { Date_Create = time };
         }
         OD.Name = CN.Object_Name;
         OD.Description = CN.Object_Description;
         OD.Date_Change = time;
-        obj.GetComponent<Base_Value>().SetValue(1,OD);
+        obj.GetComponent<Base_Value>().SetValue(1, OD);
     }
 
     public void Load_CNOV_from_Object(GameObject obj)
     {
 
+    }
+
+    public void FixedUpdate()
+    {
+        Selected_Language = this.gameObject.transform.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().Selected_Language;
     }
 }
