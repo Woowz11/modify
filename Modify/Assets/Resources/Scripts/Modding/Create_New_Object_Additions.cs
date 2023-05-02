@@ -15,6 +15,7 @@ public class Create_New_Object_Additions : MonoBehaviour
 
     public void Start()
     {
+        SetLanguage(MO.GetLanguage("Eng"));
         Create_New_CNOV();
     }
 
@@ -32,6 +33,10 @@ public class Create_New_Object_Additions : MonoBehaviour
 
     public void ChangeText(bool ItsDescription)
     {
+        if (Selected_Language == null)
+        {
+            SetLanguage(MO.GetLanguage("Eng"));
+        }
         TMP_InputField IF = this.gameObject.transform.Find((ItsDescription ? "Description" : "Name")).GetComponent<TMP_InputField>();
         if (ItsDescription)
         {
@@ -43,12 +48,14 @@ public class Create_New_Object_Additions : MonoBehaviour
             {
                 CSTD.UpdateText(IF.text);
             }
+            CNOV.Object_Description[Selected_Language] = LTS;
         }
         else
         {
             Language_Type_String LTS = CNOV.Object_Name[Selected_Language];
             LTS.Custom = true;
             LTS.String = IF.text;
+            CNOV.Object_Name[Selected_Language] = LTS;
         }
     }
 
@@ -84,8 +91,13 @@ public class Create_New_Object_Additions : MonoBehaviour
 
     }
 
+    public void SetLanguage(Language_Type LT)
+    {
+        Selected_Language = LT;
+    }
+
     public void FixedUpdate()
     {
-        Selected_Language = this.gameObject.transform.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().Selected_Language;
+        SetLanguage(this.gameObject.transform.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().Selected_Language);
     }
 }

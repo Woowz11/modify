@@ -2,15 +2,15 @@ using UnityEngine;
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 namespace Modify
 {
     public static class MO
     {
-
-        public static string RemoveTextMeshProTags(this string input)
+        public static string RemoveTextMeshProTags(this string input)/*Удаление всего что находится в < >*/
         {
-            return input;
+            return Regex.Replace(input,@"\<(.*?)\>","");
         }
 
         public static T[] ConvertObjArrayToType<T>(object[] AR)/*Конвертирует object[] в T[]*/

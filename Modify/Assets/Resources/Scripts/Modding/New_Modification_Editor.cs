@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Modify;
 using System.Collections.Generic;
+using TMPro;
 
 public class Create_New_Object_VALUES
 {
@@ -44,18 +45,27 @@ public class New_Modification_Editor : MonoBehaviour
         }
     }
 
+    private void Set_Values_On_Create_New_Object_UI(Create_New_Object_VALUES CNOV)
+    {
+        Create_New_Object_UI.gameObject.transform.Find("Name").GetComponent<TMP_InputField>().text = CNOV.Object_Name[MO.GetLanguage("Eng")].String;
+        Create_New_Object_UI.gameObject.transform.Find("Description").GetComponent<TMP_InputField>().text = CNOV.Object_Description[MO.GetLanguage("Eng")].String;
+        Create_New_Object_UI.ChangeText(false);
+        Create_New_Object_UI.ChangeText(true);
+    }
+
     public void Create_Object_Button()
     {
         Create_New_Object_UI.Create_New_CNOV();
+        Set_Values_On_Create_New_Object_UI(Create_New_Object_UI.CNOV);
         SetActive_Create_New_Object(true);
     }
 
     public void Edit_Object_Button()
     {
-        if (MO.CON(SelectedObject_In_Group, "(New_Modification_Editor): Нету выбраного объекта!",MO.LogType.Warning))
+        if (MO.CON(SelectedObject_In_Group, "(New_Modification_Editor): Нету выбраного объекта!", MO.LogType.Warning))
         {
             Create_New_Object_UI.Load_CNOV_from_Object(SelectedObject_In_Group);
-            SetActive_Create_New_Object(true,true);
+            SetActive_Create_New_Object(true, true);
         }
     }
 
@@ -75,12 +85,16 @@ public class New_Modification_Editor : MonoBehaviour
 
     private void Set_CNOV_To_Object(GameObject GO, Create_New_Object_VALUES CN, bool ThisCreate = false)
     {
-        if (ThisCreate)
-        {
-           CN = Create_New_Object_UI.Create_New_CNOV();
-        }
-        Create_New_Object_UI.Save_Data(GO,CN);
-        Debug.Log("Создан объект ["+GO.GetComponent<Base_Value>().GetValue<Object_Data>(1).Name[MO.GetLanguage("Eng")]+"] ("+GO.GetComponent<Base_Value>().GetValue<Object_Data>(1).Date_Create+")");
+        Create_New_Object_UI.Save_Data(GO, CN);
+        Object_Data data = GO.GetComponent<Base_Value>().GetValue<Object_Data>(1);
+
+        GO.transform.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = data.Name[MO.GetLanguage("Eng")].String;
+        GO.transform.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(data.Description[MO.GetLanguage("Eng")].String);
+
+        GO.transform.Find("Object_Data_Create_Background").Find("Object_Data_Create").GetComponent<TextMeshProUGUI>().text = data.Date_Create;
+        GO.transform.Find("Object_Data_Change_Background").Find("Object_Data_Change").GetComponent<TextMeshProUGUI>().text = data.Date_Change;
+
+        Debug.Log("Создан объект [" + data.Name[MO.GetLanguage("Eng")].String + "] (" + data.Date_Create + ")");
     }
 
     public void Load_In_SelectedObject_Button_Event_Selecting(GameObject EventGO)/*Запись эвента для созданого нового объекта, к кнопке*/
@@ -99,7 +113,7 @@ public class New_Modification_Editor : MonoBehaviour
                         SelectObject(EventGO);
                     });
                 }
-                Set_CNOV_To_Object(EventGO,Create_New_Object_UI.CNOV,true);
+                Set_CNOV_To_Object(EventGO, Create_New_Object_UI.CNOV, true);
             }
         }
 
