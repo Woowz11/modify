@@ -10,7 +10,7 @@ namespace Modify
     {
         public static string RemoveTextMeshProTags(this string input)/*Удаление всего что находится в < >*/
         {
-            return Regex.Replace(input,@"\<(.*?)\>","");
+            return Regex.Replace(input, @"\<(.*?)\>", "");
         }
 
         public static T[] ConvertObjArrayToType<T>(object[] AR)/*Конвертирует object[] в T[]*/

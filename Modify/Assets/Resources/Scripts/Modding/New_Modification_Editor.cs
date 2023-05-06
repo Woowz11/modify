@@ -49,6 +49,7 @@ public class New_Modification_Editor : MonoBehaviour
     {
         Create_New_Object_UI.gameObject.transform.Find("Name").GetComponent<TMP_InputField>().text = CNOV.Object_Name[MO.GetLanguage("Eng")].String;
         Create_New_Object_UI.gameObject.transform.Find("Description").GetComponent<TMP_InputField>().text = CNOV.Object_Description[MO.GetLanguage("Eng")].String;
+        Create_New_Object_UI.SetLanguageBase(MO.GetLanguage("Eng"));
         Create_New_Object_UI.ChangeText(false);
         Create_New_Object_UI.ChangeText(true);
     }
@@ -62,11 +63,23 @@ public class New_Modification_Editor : MonoBehaviour
 
     public void Edit_Object_Button()
     {
-        if (MO.CON(SelectedObject_In_Group, "(New_Modification_Editor): Нету выбраного объекта!", MO.LogType.Warning))
+        if (MO.CON(SelectedObject_In_Group, "(New_Modification_Editor [Edit_Object_Button]): Нету выбраного объекта!", MO.LogType.Warning))
         {
             Create_New_Object_UI.Load_CNOV_from_Object(SelectedObject_In_Group);
+            Set_Values_On_Create_New_Object_UI(Create_New_Object_UI.CNOV);
             SetActive_Create_New_Object(true, true);
         }
+    }
+
+    public void Save_Changed_Object()
+    {
+        if (MO.CON(SelectedObject_In_Group, "(New_Modification_Editor [Save_Changed_Object]): Нету выбраного объекта!", MO.LogType.Warning))
+        {
+            Set_CNOV_To_Object(SelectedObject_In_Group, Create_New_Object_UI.CNOV);
+        }
+
+        Close_Create_Menu();
+        UnSelectObject();
     }
 
     public void Close_Create_Menu()
@@ -130,18 +143,27 @@ public class New_Modification_Editor : MonoBehaviour
         SelectObject_from_Group();
     }
 
+    private void Select_Object_Change_UI(Object_Data OD)
+    {
+        Transform UI = this.gameObject.transform.Find("Selected_Object").Find("Background");
+
+        //UI.Find("Icon").GetComponent<RawImage>().texture = 
+        UI.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(OD.Description[MO.GetLanguage("Eng")].String);
+        UI.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = OD.Name[MO.GetLanguage("Eng")].String;
+        UI.Find("Object_Data_Create_Background").Find("Object_Data_Create").GetComponent<TextMeshProUGUI>().text = OD.Date_Create;
+        UI.Find("Object_Data_Change_Background").Find("Object_Data_Change").GetComponent<TextMeshProUGUI>().text = OD.Date_Change;
+
+    }
+
     private void SelectObject_from_Group(bool Select = false, GameObject Button = null)/*Выбор объекта через кнопку или снятие выбора*/
     {
         if (Select)
         {
-            if (Button != null)
+            if (MO.CON(Button, "(New_Modification_Editor): Нету выбранной кнопки для выбора объекта!", MO.LogType.Warning))
             {
                 SelectedObject_In_Group = Button;
                 SelectedObject_UI.SetActive(true);
-            }
-            else
-            {
-                Debug.LogWarning("(New_Modification_Editor): Нету выбранной кнопки для выбора объекта!");
+                Select_Object_Change_UI(Button.GetComponent<Base_Value>().GetValue<Object_Data>(1));
             }
         }
         else

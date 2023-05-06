@@ -1,6 +1,8 @@
 using UnityEngine;
 using Modify;
 using TMPro;
+using System.Collections.Generic;
+using System.Linq;
 
 public class Create_New_Object_Additions : MonoBehaviour
 {
@@ -21,8 +23,8 @@ public class Create_New_Object_Additions : MonoBehaviour
 
     public void UpdateText(Language_Type LT)
     {
-        string n = MO.GetStringFromLanguage(CNOV.Object_Name, LT.Abbreviated, "New Object (" + LT.Name_eng + ")");
-        string d = MO.GetStringFromLanguage(CNOV.Object_Description, LT.Abbreviated, "New Description (" + LT.Name_eng + ")");
+        string n = MO.GetStringFromLanguage(CNOV.Object_Name, LT.Abbreviated, "New Object");
+        string d = MO.GetStringFromLanguage(CNOV.Object_Description, LT.Abbreviated, "Description Object");
         this.gameObject.transform.Find("Name").GetComponent<TMP_InputField>().text = n;
         this.gameObject.transform.Find("Description").GetComponent<TMP_InputField>().text = d;
         if (MO.CON(CSTD, "(Create_New_Object_Additions [UpdateText]): Нету компонента отвечающего за готовое описание!", MO.LogType.Warning))
@@ -72,6 +74,41 @@ public class Create_New_Object_Additions : MonoBehaviour
         return CNOV;
     }
 
+    public Dictionary<Language_Type, Language_Type_String> Remove_Default(Dictionary<Language_Type, Language_Type_String> list, string default_ = "", bool DeleteEng = false)
+    {
+        Dictionary<Language_Type, Language_Type_String> result = new Dictionary<Language_Type, Language_Type_String>();
+        for (int i = 0; i < list.Count; i++)
+        {
+            if (list.Keys.ElementAt(i).Abbreviated == "Eng")
+            {
+                if (DeleteEng == false)
+                {
+                    result.Add(list.Keys.ElementAt(i), list.Values.ElementAt(i));
+                }
+                else
+                {
+                    if (list.Values.ElementAt(i).String != default_)
+                    {
+
+                        result.Add(list.Keys.ElementAt(i), list.Values.ElementAt(i));
+
+                    }
+                }
+            }
+            else
+            {
+                if (list.Values.ElementAt(i).String != default_)
+                {
+
+                    result.Add(list.Keys.ElementAt(i), list.Values.ElementAt(i));
+
+                }
+            }
+        }
+
+        return result;
+    }
+
     public void Save_Data(GameObject obj, Create_New_Object_VALUES CN)
     {
         Object_Data OD = obj.GetComponent<Base_Value>().GetValue<Object_Data>(1);
@@ -80,20 +117,27 @@ public class Create_New_Object_Additions : MonoBehaviour
         {
             OD = new Object_Data() { Date_Create = time };
         }
-        OD.Name = CN.Object_Name;
-        OD.Description = CN.Object_Description;
+        OD.Name = Remove_Default(CN.Object_Name, "New Object");
+        OD.Description = Remove_Default(CN.Object_Description, "Description Object");
         OD.Date_Change = time;
         obj.GetComponent<Base_Value>().SetValue(1, OD);
     }
 
     public void Load_CNOV_from_Object(GameObject obj)
     {
-
+        Object_Data Obj_dat = obj.GetComponent<Base_Value>().GetValue<Object_Data>(1);
+        CNOV = new Create_New_Object_VALUES() { Object_Name = Obj_dat.Name, Object_Description = Obj_dat.Description };
     }
 
     public void SetLanguage(Language_Type LT)
     {
         Selected_Language = LT;
+    }
+
+    public void SetLanguageBase(Language_Type LT)
+    {
+        this.gameObject.transform.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().SelectLanguage(LT);
+        SetLanguage(LT);
     }
 
     public void FixedUpdate()
