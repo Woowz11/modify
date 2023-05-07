@@ -16,14 +16,20 @@ public class New_Modification_Editor : MonoBehaviour
     [SerializeField]
     private GameObject SelectedObject_In_Group = null;
 
+    [Header("Менюшка при удалении объекта")]
+    public GameObject Destroy_Object_UI = null;
+
     [Header("Менюшка при выборе объекта")]
-    public GameObject SelectedObject_UI;
+    public GameObject SelectedObject_UI = null;
 
     [Header("Менюшка при создании объекта")]
     public Create_New_Object_Additions Create_New_Object_UI;
 
     [Header("Задний чёрный прозрачный фон")]
-    public GameObject Background_black;
+    public GameObject Background_black = null;
+
+    [Header("Глобальный скрипт модификации")]
+    public Global_Modification_Editor GME;
 
     private void Awake()
     {
@@ -42,6 +48,15 @@ public class New_Modification_Editor : MonoBehaviour
         if (MO.CON(Create_New_Object_UI, "(New_Modification_Editor): Менюшка при создании объекта не назначена!"))
         {
             Create_New_Object_UI.gameObject.SetActive(false);
+        }
+
+        if (MO.CON(Destroy_Object_UI, "(New_Modification_Editor): Менюшка при удалении объекта не назначена!"))
+        {
+            Destroy_Object_UI.gameObject.SetActive(false);
+        }
+        if (MO.CON(GME, "(New_Modification_Editor): Глобальный скрипт моддинга не назначен!"))
+        {
+            Debug.Log("(New_Modification_Editor): GME загружен!");
         }
     }
 
@@ -155,6 +170,36 @@ public class New_Modification_Editor : MonoBehaviour
 
     }
 
+    private string Save_Destroy_Warning_Message = "";
+    public void Destroy_Object(bool Open)
+    {
+        if (Save_Destroy_Warning_Message == "")
+        {
+            Save_Destroy_Warning_Message = Destroy_Object_UI.transform.Find("warning").GetComponent<TextMeshProUGUI>().text;
+        }
+        if (Open)
+        {
+            if (SelectedObject_In_Group != null)
+            {
+
+                Destroy_Object_UI.SetActive(true);
+                Background_black.SetActive(true);
+                Destroy_Object_UI.transform.Find("warning").GetComponent<TextMeshProUGUI>().text = Save_Destroy_Warning_Message.Replace("{empty}", SelectedObject_In_Group.GetComponent<Base_Value>().GetValue<Object_Data>(1).Name[MO.GetLanguage("Eng")].String);
+            }
+        }
+        else
+        {
+            Destroy_Object_UI.SetActive(false);
+            Background_black.SetActive(false);
+        }
+    }
+
+    private void SelectObject_from_Group_Buttons(GameObject GO)
+    {
+        Destroy_Object_UI.transform.Find("Button_Delete_Object").GetComponent<button_Destroy_Object>().Destroy_This = GO;
+        this.gameObject.transform.Find("Buttons_Change_Position").GetComponent<button_Change_SiblingIndex>().Change_SiblingIndex_There = GO;
+    }
+
     private void SelectObject_from_Group(bool Select = false, GameObject Button = null)/*Выбор объекта через кнопку или снятие выбора*/
     {
         if (Select)
@@ -164,12 +209,16 @@ public class New_Modification_Editor : MonoBehaviour
                 SelectedObject_In_Group = Button;
                 SelectedObject_UI.SetActive(true);
                 Select_Object_Change_UI(Button.GetComponent<Base_Value>().GetValue<Object_Data>(1));
+                SelectObject_from_Group_Buttons(Button);
+                GME.Selected_Object_Data = Button.GetComponent<Base_Value>().GetValue<Object_Data>(1);
+                SelectedObject_UI.transform.Find("Background").Find("Button_Open_Object_In_Editor").GetComponent<Button>().onClick.AddListener(delegate {GME.Open_Object_In_Editor_Button();});
             }
         }
         else
         {
             SelectedObject_UI.SetActive(false);
             SelectedObject_In_Group = null;
+            SelectObject_from_Group_Buttons(null);
         }
     }
 }

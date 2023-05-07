@@ -39,6 +39,7 @@ public class Convert_String_To_Description : MonoBehaviour
         result = result.Replace("{c.pi}", "<color=#E28ACE>", StringComparison.OrdinalIgnoreCase);/*Pink*/
         result = result.Replace("{c.o}", "<color=#E27C00>", StringComparison.OrdinalIgnoreCase);/*Orange*/
         result = result.Replace("{c.c}", "<color=#428E9E>", StringComparison.OrdinalIgnoreCase);/*Cyan*/
+        result = result.Replace("{c.lc}", "<color=#23A3FF>", StringComparison.OrdinalIgnoreCase);/*Light Cyan (Голубой)*/
         result = result.Replace("{c.lr}", "<color=#E09898>", StringComparison.OrdinalIgnoreCase);/*Light Red*/
         result = result.Replace("{c.lg}", "<color=#A6DDAD>", StringComparison.OrdinalIgnoreCase);/*Light Green*/
         result = result.Replace("{c.lb}", "<color=#B3B3DB>", StringComparison.OrdinalIgnoreCase);/*Light Blue*/
