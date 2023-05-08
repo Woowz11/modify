@@ -111,21 +111,29 @@ public class Create_New_Object_Additions : MonoBehaviour
 
     public void Save_Data(GameObject obj, Create_New_Object_VALUES CN)
     {
-        Object_Data OD = obj.GetComponent<Base_Value>().GetValue<Object_Data>(1);
-        string time = System.DateTime.Now.Hour + ":" + System.DateTime.Now.Minute + ":" + System.DateTime.Now.Second + " [" + System.DateTime.Now.Date.Day + "." + System.DateTime.Now.Date.Month + "." + System.DateTime.Now.Date.Year + "]";
+        Object_Data OD = obj.GetComponent<Object_Data_Saved>().OD;
         if (OD == null)
         {
-            OD = new Object_Data() { Date_Create = time };
+            OD = new Object_Data();
+            OD.SetDate(true);
+            OD.SetId(CN.Object_Name);
         }
         OD.Name = Remove_Default(CN.Object_Name, "New Object");
         OD.Description = Remove_Default(CN.Object_Description, "Description Object");
-        OD.Date_Change = time;
-        obj.GetComponent<Base_Value>().SetValue(1, OD);
+        OD.SetDate();
+        obj.GetComponent<Object_Data_Saved>().OD = OD;
     }
 
-    public void Load_CNOV_from_Object(GameObject obj)
+    public void Load_CNOV_from_Object(GameObject obj, bool Clone = false)
     {
-        Object_Data Obj_dat = obj.GetComponent<Base_Value>().GetValue<Object_Data>(1);
+        Object_Data Obj_dat = obj.GetComponent<Object_Data_Saved>().OD;
+        if (Clone)
+        {
+            for(int i = 0; i < Obj_dat.Name.Count; i++)
+            {
+                Obj_dat.Name[Obj_dat.Name.Keys.ElementAt(i)].String = Obj_dat.Name.Values.ElementAt(i).String + " (Clone)";
+            }
+        }
         CNOV = new Create_New_Object_VALUES() { Object_Name = Obj_dat.Name, Object_Description = Obj_dat.Description };
     }
 

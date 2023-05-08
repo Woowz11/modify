@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 1450165603056345637}
   - component: {fileID: 1450165603056345638}
   - component: {fileID: 894467895286592620}
-  - component: {fileID: 7092195287950135787}
+  - component: {fileID: 7733139289641118173}
   m_Layer: 5
   m_Name: Object_Template
   m_TagString: Untagged
@@ -380,7 +380,7 @@ MonoBehaviour:
     'Object_Template'!"
   Message_Log_Type: 0
   Its_Awake: 0
---- !u!114 &7092195287950135787
+--- !u!114 &7733139289641118173
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -389,25 +389,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1450165603056345640}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5294059ab44630e46989d353b8ecaeba, type: 3}
+  m_Script: {fileID: 11500000, guid: 5e13ebdb5a1a6bc439b74af6e3600ffe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Value1_Name: object_data
-  Value2_Name: Empty Value (2)
-  Value3_Name: Empty Value (3)
-  Value4_Name: Empty Value (4)
-  Value5_Name: Empty Value (5)
-  Value6_Name: Empty Value (6)
-  Value7_Name: Empty Value (7)
-  Value8_Name: Empty Value (8)
-  Value9_Name: Empty Value (9)
-  Value10_Name: Empty Value (10)
-  Value11_Name: Empty Value (11)
-  Value12_Name: Empty Value (12)
-  Value13_Name: Empty Value (13)
-  Value14_Name: Empty Value (14)
-  Value15_Name: Empty Value (15)
-  Value16_Name: Empty Value (16)
 --- !u!1 &2439122911519081094
 GameObject:
   m_ObjectHideFlags: 0

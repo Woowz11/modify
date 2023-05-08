@@ -11,6 +11,8 @@ public class Global_Modification_Editor : MonoBehaviour
 
     [Header("Редактор объекта")]
     public GameObject Object_Editor = null;
+    [Header("Редактор оБъекта (Камера)")]
+    public GameObject Object_Editor_Camera = null;
 
     public void Awake()
     {
@@ -22,6 +24,10 @@ public class Global_Modification_Editor : MonoBehaviour
         {
             Object_Editor.SetActive(false);
         }
+        if (MO.CON(Object_Editor_Camera, "(Global_Modification_Editor): Отсутсвутет редактор объекта (На камере)!"))
+        {
+            Object_Editor_Camera.SetActive(false);
+        }
     }
 
     public void Open_Object_In_Editor_Button()
@@ -30,6 +36,9 @@ public class Global_Modification_Editor : MonoBehaviour
         {
             Modding_Screen.SetActive(false);
             Object_Editor.SetActive(true);
+            Object_Editor_Camera.SetActive(true);
+
+            Camera.main.GetComponent<Modding_Editor_Camera_Movement>().Set_Zero_Position();
         }
     }
 }

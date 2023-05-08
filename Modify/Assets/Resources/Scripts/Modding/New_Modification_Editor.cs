@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using Modify;
 using System.Collections.Generic;
 using TMPro;
+using System.Linq;
 
 public class Create_New_Object_VALUES
 {
@@ -102,19 +103,28 @@ public class New_Modification_Editor : MonoBehaviour
         SetActive_Create_New_Object(false);
     }
 
-    public void SetActive_Create_New_Object(bool active, bool ChangeMode = false)/*Показывает менюшку при создании объекта*/
+    public void SetActive_Create_New_Object(bool active, bool ChangeMode = false, bool CloneMode = false)/*Показывает менюшку при создании объекта*/
     {
         Background_black.SetActive(active);
         Create_New_Object_UI.gameObject.SetActive(active);
 
         Create_New_Object_UI.gameObject.transform.Find("Create").gameObject.SetActive(!ChangeMode);
         Create_New_Object_UI.gameObject.transform.Find("Save_Changes").gameObject.SetActive(ChangeMode);
+
+        Create_New_Object_UI.gameObject.transform.Find("Clone").gameObject.SetActive(CloneMode);
     }
 
-    private void Set_CNOV_To_Object(GameObject GO, Create_New_Object_VALUES CN, bool ThisCreate = false)
+    private void Set_CNOV_To_Object(GameObject GO, Create_New_Object_VALUES CN, bool ThisCreate = false, bool Clone = false)
     {
         Create_New_Object_UI.Save_Data(GO, CN);
-        Object_Data data = GO.GetComponent<Base_Value>().GetValue<Object_Data>(1);
+        Object_Data data = GO.GetComponent<Object_Data_Saved>().OD;
+        if (Clone)
+        {
+            Object_Data CloneOD = SelectedObject_In_Group.GetComponent<Object_Data_Saved>().OD;
+            data.Type = CloneOD.Type;
+            data.Object = CloneOD.Object;
+
+        }
 
         GO.transform.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = data.Name[MO.GetLanguage("Eng")].String;
         GO.transform.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(data.Description[MO.GetLanguage("Eng")].String);
@@ -125,9 +135,17 @@ public class New_Modification_Editor : MonoBehaviour
         Debug.Log("Создан объект [" + data.Name[MO.GetLanguage("Eng")].String + "] (" + data.Date_Create + ")");
     }
 
-    public void Load_In_SelectedObject_Button_Event_Selecting(GameObject EventGO)/*Запись эвента для созданого нового объекта, к кнопке*/
+    private string ButtonName = "Selection_Button";
+    public void Load_In_SelectedObject_Button_Event_Selecting_Create(GameObject EventGO)
     {
-        string ButtonName = "Selection_Button";
+        Load_In_SelectedObject_Button_Event_Selecting(EventGO);
+    }
+    public void Load_In_SelectedObject_Button_Event_Selecting_Clone(GameObject EventGO)
+    {
+        Load_In_SelectedObject_Button_Event_Selecting(EventGO, true);
+    }
+    private void Load_In_SelectedObject_Button_Event_Selecting(GameObject EventGO, bool Clone = false)/*Запись эвента для созданого нового объекта, к кнопке*/
+    {
         if (MO.CON(EventGO, "(New_Modification_Editor [Load_In_SelectedObject_Button_Event_Selecting]): Не задан объект для эвента!", MO.LogType.Warning))
         {
             if (MO.CON(EventGO.transform.Find(ButtonName), "(New_Modification_Editor [Load_In_SelectedObject_Button_Event_Selecting]): Не находит нужный объект (" + ButtonName + ")! Следущие действия не возможны.", MO.LogType.Warning))
@@ -141,9 +159,11 @@ public class New_Modification_Editor : MonoBehaviour
                         SelectObject(EventGO);
                     });
                 }
-                Set_CNOV_To_Object(EventGO, Create_New_Object_UI.CNOV, true);
+                Set_CNOV_To_Object(EventGO, Create_New_Object_UI.CNOV, true, Clone);
             }
         }
+
+
 
         Close_Create_Menu();
     }
@@ -167,7 +187,18 @@ public class New_Modification_Editor : MonoBehaviour
         UI.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = OD.Name[MO.GetLanguage("Eng")].String;
         UI.Find("Object_Data_Create_Background").Find("Object_Data_Create").GetComponent<TextMeshProUGUI>().text = OD.Date_Create;
         UI.Find("Object_Data_Change_Background").Find("Object_Data_Change").GetComponent<TextMeshProUGUI>().text = OD.Date_Change;
+        UI.Find("Object_Id_Background").Find("Object_Id").GetComponent<TextMeshProUGUI>().text = OD.id;
 
+    }
+
+    public void Clone_Object()
+    {
+        if (SelectedObject_In_Group != null)
+        {
+            Create_New_Object_UI.Load_CNOV_from_Object(SelectedObject_In_Group,true);
+            Set_Values_On_Create_New_Object_UI(Create_New_Object_UI.CNOV);
+            SetActive_Create_New_Object(true, false, true);
+        }
     }
 
     private string Save_Destroy_Warning_Message = "";
@@ -184,7 +215,7 @@ public class New_Modification_Editor : MonoBehaviour
 
                 Destroy_Object_UI.SetActive(true);
                 Background_black.SetActive(true);
-                Destroy_Object_UI.transform.Find("warning").GetComponent<TextMeshProUGUI>().text = Save_Destroy_Warning_Message.Replace("{empty}", SelectedObject_In_Group.GetComponent<Base_Value>().GetValue<Object_Data>(1).Name[MO.GetLanguage("Eng")].String);
+                Destroy_Object_UI.transform.Find("warning").GetComponent<TextMeshProUGUI>().text = Save_Destroy_Warning_Message.Replace("{empty}", SelectedObject_In_Group.GetComponent<Object_Data_Saved>().OD.Name[MO.GetLanguage("Eng")].String);
             }
         }
         else
@@ -208,10 +239,10 @@ public class New_Modification_Editor : MonoBehaviour
             {
                 SelectedObject_In_Group = Button;
                 SelectedObject_UI.SetActive(true);
-                Select_Object_Change_UI(Button.GetComponent<Base_Value>().GetValue<Object_Data>(1));
+                Select_Object_Change_UI(Button.GetComponent<Object_Data_Saved>().OD);
                 SelectObject_from_Group_Buttons(Button);
-                GME.Selected_Object_Data = Button.GetComponent<Base_Value>().GetValue<Object_Data>(1);
-                SelectedObject_UI.transform.Find("Background").Find("Button_Open_Object_In_Editor").GetComponent<Button>().onClick.AddListener(delegate {GME.Open_Object_In_Editor_Button();});
+                GME.Selected_Object_Data = Button.GetComponent<Object_Data_Saved>().OD;
+                SelectedObject_UI.transform.Find("Background").Find("Button_Open_Object_In_Editor").GetComponent<Button>().onClick.AddListener(delegate { GME.Open_Object_In_Editor_Button(); });
             }
         }
         else

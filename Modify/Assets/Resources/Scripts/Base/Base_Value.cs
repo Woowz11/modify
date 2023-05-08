@@ -36,6 +36,9 @@ public class Base_Value : MonoBehaviour
     public string Value16_Name = "Empty Value (16)";
     public object Value16 = null;
 
+    [Header("Выбранная переменная для кнопки")]
+    [Range(1, 16)]
+    public uint Selected_Value = 1;
     public void SetValue(string key, object value)
     {
         if (key == Value1_Name)
@@ -108,7 +111,7 @@ public class Base_Value : MonoBehaviour
         }
     }
 
-  public void SetValue(uint key, object value)
+    public void SetValue(uint key, object value)
     {
         if (key == 1)
         {
@@ -176,7 +179,7 @@ public class Base_Value : MonoBehaviour
         }
         else
         {
-             if(key < 1)
+            if (key < 1)
             {
                 Debug.LogError("(Base_Value [SetValue]): Переменная не может быть меньше 1!");
             }
@@ -255,7 +258,7 @@ public class Base_Value : MonoBehaviour
         }
         else
         {
-            if(value < 1)
+            if (value < 1)
             {
                 Debug.LogError("(Base_Value [GetValue]): Переменная не может быть меньше 1!");
             }
@@ -338,5 +341,70 @@ public class Base_Value : MonoBehaviour
             Debug.LogError("(Base_Value [GetValue]): Переменной под названием (" + value + ") не существует!");
             return default(T);
         }
+    }
+
+    public string GetValueType(uint value)
+    {
+        if (value < 1)
+        {
+            Debug.LogError("(Base_Value [GetValueType]): Переменная не может быть меньше 1!");
+            return "(ERROR)";
+        }
+        else if (value > 16)
+        {
+            Debug.LogError("(Base_Value [GetValueType]): Переменная не может быть больше 16!");
+            return "(ERROR)";
+        }
+        return (GetValue<object>(value) == null ? "Null" : GetValue<object>(value).GetType().ToString());
+    }
+
+    public string GetValueName(uint value)
+    {
+        switch (value)
+        {
+            case 1:
+                return Value1_Name;
+            case 2:
+                return Value2_Name;
+            case 3:
+                return Value3_Name;
+            case 4:
+                return Value4_Name;
+            case 5:
+                return Value5_Name;
+            case 6:
+                return Value6_Name;
+            case 7:
+                return Value7_Name;
+            case 8:
+                return Value8_Name;
+            case 9:
+                return Value9_Name;
+            case 10:
+                return Value10_Name;
+            case 11:
+                return Value11_Name;
+            case 12:
+                return Value12_Name;
+            case 13:
+                return Value13_Name;
+            case 14:
+                return Value14_Name;
+            case 15:
+                return Value15_Name;
+            case 16:
+                return Value16_Name;
+        }
+
+        if (value < 1)
+        {
+            Debug.LogError("(Base_Value [GetValueName]): Переменная не может быть меньше 1!");
+        }
+        else
+        {
+            Debug.LogError("(Base_Value [GetValueName]): Переменная не может быть больше 16!");
+        }
+        return "(ERROR)";
+
     }
 }
