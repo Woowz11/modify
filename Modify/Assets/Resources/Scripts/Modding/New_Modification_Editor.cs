@@ -126,13 +126,13 @@ public class New_Modification_Editor : MonoBehaviour
 
         }
 
-        GO.transform.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = data.Name[MO.GetLanguage("Eng")].String;
-        GO.transform.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(data.Description[MO.GetLanguage("Eng")].String);
+        GO.transform.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = data.GetN()[MO.GetLanguage("Eng")].String;
+        GO.transform.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(data.GetD()[MO.GetLanguage("Eng")].String);
 
         GO.transform.Find("Object_Data_Create_Background").Find("Object_Data_Create").GetComponent<TextMeshProUGUI>().text = data.Date_Create;
         GO.transform.Find("Object_Data_Change_Background").Find("Object_Data_Change").GetComponent<TextMeshProUGUI>().text = data.Date_Change;
 
-        Debug.Log("Создан объект [" + data.Name[MO.GetLanguage("Eng")].String + "] (" + data.Date_Create + ")");
+        Debug.Log("Создан объект [" + data.GetN()[MO.GetLanguage("Eng")].String + "] (" + data.Date_Create + ")");
     }
 
     private string ButtonName = "Selection_Button";
@@ -183,8 +183,8 @@ public class New_Modification_Editor : MonoBehaviour
         Transform UI = this.gameObject.transform.Find("Selected_Object").Find("Background");
 
         //UI.Find("Icon").GetComponent<RawImage>().texture = 
-        UI.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(OD.Description[MO.GetLanguage("Eng")].String);
-        UI.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = OD.Name[MO.GetLanguage("Eng")].String;
+        UI.Find("Object_Description_Background").Find("Object_Description").GetComponent<TextMeshProUGUI>().text = Convert_String_To_Description.MakeStringToDescription(OD.GetD()[MO.GetLanguage("Eng")].String);
+        UI.Find("Object_Name_Background").Find("Object_Name").GetComponent<TextMeshProUGUI>().text = OD.GetN()[MO.GetLanguage("Eng")].String;
         UI.Find("Object_Data_Create_Background").Find("Object_Data_Create").GetComponent<TextMeshProUGUI>().text = OD.Date_Create;
         UI.Find("Object_Data_Change_Background").Find("Object_Data_Change").GetComponent<TextMeshProUGUI>().text = OD.Date_Change;
         UI.Find("Object_Id_Background").Find("Object_Id").GetComponent<TextMeshProUGUI>().text = OD.id;
@@ -215,7 +215,7 @@ public class New_Modification_Editor : MonoBehaviour
 
                 Destroy_Object_UI.SetActive(true);
                 Background_black.SetActive(true);
-                Destroy_Object_UI.transform.Find("warning").GetComponent<TextMeshProUGUI>().text = Save_Destroy_Warning_Message.Replace("{empty}", SelectedObject_In_Group.GetComponent<Object_Data_Saved>().OD.Name[MO.GetLanguage("Eng")].String);
+                Destroy_Object_UI.transform.Find("warning").GetComponent<TextMeshProUGUI>().text = Save_Destroy_Warning_Message.Replace("{empty}", SelectedObject_In_Group.GetComponent<Object_Data_Saved>().OD.GetN()[MO.GetLanguage("Eng")].String);
             }
         }
         else

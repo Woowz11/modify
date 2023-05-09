@@ -8,6 +8,14 @@ namespace Modify
 {
     public static class MO
     {
+        public static T[] ToArray<T, V>(this Dictionary<T, V>.KeyCollection col)
+        {
+            return new List<T>(col).ToArray();
+        }
+        public static V[] ToArray<T, V>(this Dictionary<T, V>.ValueCollection col)
+        {
+            return new List<V>(col).ToArray();
+        }
         public static string RemoveTextMeshProTags(this string input)/*Удаление всего что находится в < >*/
         {
             return Regex.Replace(input, @"\<(.*?)\>", "");

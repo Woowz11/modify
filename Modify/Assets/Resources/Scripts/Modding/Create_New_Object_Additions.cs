@@ -118,23 +118,30 @@ public class Create_New_Object_Additions : MonoBehaviour
             OD.SetDate(true);
             OD.SetId(CN.Object_Name);
         }
-        OD.Name = Remove_Default(CN.Object_Name, "New Object");
-        OD.Description = Remove_Default(CN.Object_Description, "Description Object");
+        OD.SetN(Remove_Default(CN.Object_Name, "New Object"));
+        OD.SetD(Remove_Default(CN.Object_Description, "Description Object"));
         OD.SetDate();
+        OD.name = CN.Object_Name[MO.GetLanguage("Eng")].String;
         obj.GetComponent<Object_Data_Saved>().OD = OD;
     }
 
     public void Load_CNOV_from_Object(GameObject obj, bool Clone = false)
     {
         Object_Data Obj_dat = obj.GetComponent<Object_Data_Saved>().OD;
+        Dictionary<Language_Type, Language_Type_String> list = new Dictionary<Language_Type, Language_Type_String>();
         if (Clone)
         {
-            for(int i = 0; i < Obj_dat.Name.Count; i++)
+            for (int i = 0; i < Obj_dat.GetN().Count; i++)
             {
-                Obj_dat.Name[Obj_dat.Name.Keys.ElementAt(i)].String = Obj_dat.Name.Values.ElementAt(i).String + " (Clone)";
+                list.Add(Obj_dat.GetN().Keys.ElementAt(i), new Language_Type_String() { String = Obj_dat.GetN().Values.ElementAt(i).String + " (Clone)", Custom = true });
             }
+
         }
-        CNOV = new Create_New_Object_VALUES() { Object_Name = Obj_dat.Name, Object_Description = Obj_dat.Description };
+        else
+        {
+            list = Obj_dat.GetN();
+        }
+        CNOV = new Create_New_Object_VALUES() { Object_Name = list, Object_Description = Obj_dat.GetD() };
     }
 
     public void SetLanguage(Language_Type LT)
