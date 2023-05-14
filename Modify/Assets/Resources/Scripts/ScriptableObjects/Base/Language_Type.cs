@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "New_Language_Type", menuName = "Modify/ScriptableObject/Language_Type")]
 public class Language_Type : ScriptableObject

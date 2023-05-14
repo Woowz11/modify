@@ -481,13 +481,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bed62bc9190b674cb75734b9665defe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  After_SelectLanguage:
+    m_PersistentCalls:
+      m_Calls: []
   Selected_Language: {fileID: 0}
   Default_Language: {fileID: 11400000, guid: a32eabf0791d8ad43ad4932dd07e3aa1, type: 2}
   Language_Template: {fileID: 6377910343392453862, guid: e0d0cc0406852514798972db331c9c07, type: 3}
   Language_List: {fileID: 198699923786170072}
-  After_SelectLanguage:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &4465868951716386411
 GameObject:
   m_ObjectHideFlags: 0
@@ -637,6 +637,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SetActive_On_Object: {fileID: 5932303502887062148}
   Enabled: 2
+  OffActive_when_Disabled: 1
 --- !u!1 &4898373168133891766
 GameObject:
   m_ObjectHideFlags: 0

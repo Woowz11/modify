@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Modify;
 using UnityEngine;
@@ -42,17 +43,7 @@ public class Object_Data : ScriptableObject
 
     public Dictionary<Language_Type, Language_Type_String> GetNameOrDescription(bool name = true)
     {
-        Dictionary<Language_Type, Language_Type_String> NewDictionary = new Dictionary<Language_Type, Language_Type_String>();
-
-        Language_Type[] LT = (name ? Name_LT : Description_LT);
-        Language_Type_String[] LTS = (name ? Name_LTS : Description_LTS);
-
-        for (int i = 0; i < LT.Length; i++)
-        {
-            NewDictionary.Add(LT[i], LTS[i]);
-        }
-
-        return NewDictionary;
+        return MO.ConvertToDictionaryFromArrays((name ? Name_LT : Description_LT),(name ? Name_LTS : Description_LTS));
     }
 
     public Dictionary<Language_Type, Language_Type_String> GetN()/*Получить имя объекта*/
@@ -76,9 +67,9 @@ public class Object_Data : ScriptableObject
         cloned.Object = Object;
         cloned.Type = Type;
         cloned.Name_LT = Name_LT;
-        cloned.Name_LTS = Name_LTS;
+        cloned.Name_LTS = Name_LTS.CloneModify();
         cloned.Description_LT = Description_LT;
-        cloned.Description_LTS = Description_LTS;
+        cloned.Description_LTS = Description_LTS.CloneModify();
         cloned.Date_Create = Date_Create;
         cloned.Date_Change = Date_Change;
         cloned.id = id;
@@ -88,7 +79,8 @@ public class Object_Data : ScriptableObject
 
     public void SetDate(bool ThisCreate = false)
     {
-        string date = System.DateTime.Now.Hour + ":" + System.DateTime.Now.Minute + ":" + System.DateTime.Now.Second + " [" + System.DateTime.Now.Date.Day + "." + System.DateTime.Now.Date.Month + "." + System.DateTime.Now.Date.Year + "]";
+        DateTime time = TimeZoneInfo.ConvertTime(DateTime.Now.ToUniversalTime(),TimeZoneInfo.FindSystemTimeZoneById("Russian Standard Time"));
+        string date = time.Hour + ":" + time.Minute + ":" + time.Second + " [" + time.Date.Day + "." + time.Date.Month + "." + time.Date.Year + "]";
         if (ThisCreate)
         {
             Date_Create = date;

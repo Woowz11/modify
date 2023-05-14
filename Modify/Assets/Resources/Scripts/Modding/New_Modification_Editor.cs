@@ -32,6 +32,10 @@ public class New_Modification_Editor : MonoBehaviour
     [Header("Глобальный скрипт модификации")]
     public Global_Modification_Editor GME;
 
+    [Header("Менюшка при изменении переменных в модификации")]
+    public GameObject Modification_Editor_UI = null;
+
+    private Mod_Data MD_;
     private void Awake()
     {
         SelectedObject_In_Group = null;
@@ -59,6 +63,10 @@ public class New_Modification_Editor : MonoBehaviour
         {
             Debug.Log("(New_Modification_Editor): GME загружен!");
         }
+        if (MO.CON(Modification_Editor_UI, "(New_Modification_Editor): Менюшка изменения переменных в модификации не назначена!"))
+        {
+            Modification_Editor_UI.gameObject.SetActive(false);
+        }
     }
 
     private void Set_Values_On_Create_New_Object_UI(Create_New_Object_VALUES CNOV)
@@ -68,6 +76,74 @@ public class New_Modification_Editor : MonoBehaviour
         Create_New_Object_UI.SetLanguageBase(MO.GetLanguage("Eng"));
         Create_New_Object_UI.ChangeText(false);
         Create_New_Object_UI.ChangeText(true);
+    }
+    public void ChangeText_ModData_Author()
+    {
+        MD_.Author = Modification_Editor_UI.transform.Find("Author").GetComponent<TMP_InputField>().text;
+    }
+    public void ChangeText_ModData(bool ItsDescription)
+    {
+        Language_Type Selected_Language = Modification_Editor_UI.transform.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().Selected_Language;
+        if (Selected_Language == null)
+        {
+            Selected_Language = MO.GetLanguage("Eng");
+        }
+        TMP_InputField IF = Modification_Editor_UI.transform.Find((ItsDescription ? "Description" : "Name")).GetComponent<TMP_InputField>();
+        if (ItsDescription)
+        {
+            Language_Type_String LTS = MD_.GetD().GetLStringFormLanguage(Selected_Language);
+            LTS.Custom = true;
+            LTS.String = IF.text;
+
+            Modification_Editor_UI.transform.Find("Background").Find("description_result").GetComponent<Convert_String_To_Description>().UpdateText(IF.text);
+        }
+        else
+        {
+            Language_Type_String LTS = MD_.GetN().GetLStringFormLanguage(Selected_Language);
+            LTS.Custom = true;
+            LTS.String = IF.text;
+        }
+    }
+
+    public void UpdateText_ModData(Language_Type LT)
+    {
+        string n = MO.GetStringFromLanguage(Mod_Data.Get().GetN(), LT.Abbreviated, "New Modification");
+        string d = MO.GetStringFromLanguage(Mod_Data.Get().GetD(), LT.Abbreviated, "Modification Description");
+        Modification_Editor_UI.transform.Find("Name").GetComponent<TMP_InputField>().text = n;
+        Modification_Editor_UI.transform.Find("Description").GetComponent<TMP_InputField>().text = d;
+        if (MO.CON(Modification_Editor_UI.transform.Find("Background").Find("description_result").GetComponent<Convert_String_To_Description>(), "(New_Modification_Editor [UpdateText_ModData]): Нету компонента отвечающего за готовое описание!", MO.LogType.Warning))
+        {
+            Modification_Editor_UI.transform.Find("Background").Find("description_result").GetComponent<Convert_String_To_Description>().UpdateText(d);
+        }
+    }
+
+    private void Load_Mod_Data_To_UI(Mod_Data MD)
+    {
+        Transform t = Modification_Editor_UI.transform;
+        t.Find("Name").GetComponent<TMP_InputField>().text = MD.GetN()[t.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().Default_Language].String;
+        t.Find("Description").GetComponent<TMP_InputField>().text = MD.GetD()[t.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().Default_Language].String;
+        t.Find("Author").GetComponent<TMP_InputField>().text = MD.Author;
+        t.Find("Id").Find("Text").GetComponent<TextMeshProUGUI>().text = Mod_Data.Get().id;
+        t.Find("Object_Data_Create_Background").Find("Object_Data_Create").GetComponent<TextMeshProUGUI>().text = Mod_Data.Get().Date_Create;
+        t.Find("Object_Data_Change_Background").Find("Object_Data_Change").GetComponent<TextMeshProUGUI>().text = Mod_Data.Get().Date_Change;
+        t.Find("Version").Find("Text").GetComponent<TextMeshProUGUI>().text = Mod_Data.Get().Version;
+        t.Find("Icon").GetComponent<RawImage>().texture = (MD.Icon == null ? Texture2D.whiteTexture : MD.Icon);
+    }
+
+    public void SetActive_Modification_Values_Editor(bool Open = false)
+    {
+        if (Open)
+        {
+            Modification_Editor_UI.transform.Find("C_Select_Language").GetComponent<C_Select_Language_Script>().SelectLanguage(MO.GetLanguage("Eng"));
+            MD_ = Mod_Data.Get().Clone();
+            Load_Mod_Data_To_UI(Mod_Data.Get());
+        }
+        else
+        {
+            MD_ = null;
+        }
+        Background_black.SetActive(Open);
+        Modification_Editor_UI.SetActive(Open);
     }
 
     public void Create_Object_Button()
@@ -96,6 +172,14 @@ public class New_Modification_Editor : MonoBehaviour
 
         Close_Create_Menu();
         UnSelectObject();
+    }
+
+    public void Save_Changed_Object_ModData()
+    {
+        GME.MD = MD_.Clone(false);
+        GME.MD.name = GME.MD.GetN()[MO.GetLanguage("Eng")].String;
+        SetActive_Modification_Values_Editor();
+        Debug.Log("(New_Modification_Editor [Save_Changed_Object_ModData]): Данные мода перезаписаны!");
     }
 
     public void Close_Create_Menu()
@@ -195,7 +279,7 @@ public class New_Modification_Editor : MonoBehaviour
     {
         if (SelectedObject_In_Group != null)
         {
-            Create_New_Object_UI.Load_CNOV_from_Object(SelectedObject_In_Group,true);
+            Create_New_Object_UI.Load_CNOV_from_Object(SelectedObject_In_Group, true);
             Set_Values_On_Create_New_Object_UI(Create_New_Object_UI.CNOV);
             SetActive_Create_New_Object(true, false, true);
         }

@@ -12,7 +12,6 @@ public class Menu_Open_Modding_Editor : MonoBehaviour
 
     private void LoadScene_Editor()
     {
-        Mod_Data MD = Global_Modification_Editor.Create_New_Mod_Data();
         SceneManager.LoadScene("Modding");
     }
 }
